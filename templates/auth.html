@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>静脈認証</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        padding: 50px;
+        background-color: #f0f2f5;
+    }
+    h1 { color: #333; margin-bottom: 30px; }
+    .finger-icon {
+        font-size: 120px;
+        color: #555;
+        margin: 20px auto;
+        display: block;
+    }
+    .message { font-size: 24px; margin-bottom: 40px; }
+
+    .footer-buttons {
+        position: fixed;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+    }
+    .btn {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .btn-back { background-color: #aaa; color: white; }
+    .btn-temp { background-color: #ff5722; color: white; }
+</style>
+</head>
+<body>
+
+    <h1>認証が必要です</h1>
+
+    <div class="finger-icon">🤞</div>
+
+    <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        padding: 50px;
+        background-color: #f0f2f5;
+    }
+    h1 { color: #333; margin-bottom: 30px; }
+    
+    .finger-icon {
+        font-size: 120px;
+        color: #555;
+        margin: 20px auto;
+        display: block;
+
+</style>
+    
+    <p class="message">装置に指を置いてください</p>
+
+    <div class="footer-buttons">
+        <button class="btn btn-back" onclick="location.href='/'">戻る</button>
+
+        <button class="btn btn-temp" onclick="goRecord('{{ action_name }}')">
+            (仮) {{ action_name }}実行
+        </button>
+    </div>
+
+<script>
+
+    function goRecord(action) {
+        location.href = '/record?action=' + action;
+    }
+</script>
+
+</body>
+</html>

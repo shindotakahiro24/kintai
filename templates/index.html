@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y社 勤怠ポータル</title>
+<style>
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f4f8;
+    padding: 20px;
+  }
+  h1 { color: #333; margin-bottom: 40px; }
+  
+  .message-box {
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .big-btn {
+    width: 200px;
+    height: 200px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+  }
+  .big-btn:active { transform: scale(0.95); }
+
+  .btn-in        { background-color: #3498db; }
+  .btn-out       { background-color: #e74c3c; }
+  .btn-break-in  { background-color: #2ecc71; }
+  .btn-break-out { background-color: #27ae60; }
+
+</style>
+</head>
+<body>
+    <div style="text-align: right; padding: 10px; color: red; font-weight: bold;">
+    サーバー現在時刻: {{ current_time }}
+</div>
+
+  <h1>Y社 勤怠ポータル</h1>
+  
+  <div class="message-box">
+    内容を選んでください
+  </div>
+
+  <div class="button-container">
+    <button class="big-btn btn-in" onclick="goAuth('出勤')">出勤</button>
+    <button class="big-btn btn-out" onclick="goAuth('退勤')">退勤</button>
+    <button class="big-btn btn-break-in" onclick="goAuth('休憩開始')">休憩開始</button>
+    <button class="big-btn btn-break-out" onclick="goAuth('休憩終了')">休憩終了</button>
+  </div>
+
+  <br><br>
+<button onclick="location.href='/history'" style="padding: 10px 20px;">
+    打刻履歴を見る
+</button>
+  
+  <br><br><br><br>
+
+  <div style="width: 100%; border-top: 2px dashed #999; padding-top: 30px;">
+      <button style="width: 90%; height: 150px; font-size: 50px; background-color: gold; border: 5px solid orange; cursor: pointer; font-weight: bold;" onclick="location.href='/member'">
+          給与明細
+      </button>
+  </div>
+
+<script>
+  function goAuth(actionName) {
+    location.href = '/auth?action=' + actionName;
+  }
+</script>
+
+</body>
+</html>

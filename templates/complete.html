@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>完了</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        padding: 50px;
+        background-color: #f0f2f5;
+    }
+    h1 { color: #333; margin-bottom: 20px; }
+    p { font-size: 20px; color: #666; }
+</style>
+</head>
+<body>
+
+    <h1>{{ action }}が完了しました</h1>
+    <p>3秒後にトップページへ戻ります...</p>
+
+<script>
+    setTimeout(function() {
+        location.href = '/';
+    }, 3000);
+</script>
+
+</body>
+</html>

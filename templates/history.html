@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>打刻履歴</title>
+<style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; }
+    th { background-color: #f2f2f2; }
+</style>
+</head>
+<body>
+
+<h1>打刻履歴</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>名前</th>
+        <th>種別</th>
+        <th>時刻</th>
+    </tr>
+    {% for row in history %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<button onclick="location.href='/'">戻る</button>
+
+</body>
+</html>
