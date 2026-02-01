@@ -23,7 +23,11 @@
     margin-bottom: 40px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
-  
+
+  .error-text {
+    color: #e74c3c;
+  }
+
   .button-container {
     display: flex;
     justify-content: center;
@@ -54,7 +58,7 @@
 </head>
 <body>
     <div style="text-align: right; padding: 10px; color: red; font-weight: bold;">
-    サーバー現在時刻: {{ current_time }}
+    現在時刻: <span id="clock">{{ current_time }}</span>
 </div>
 
   <h1>Y社 勤怠ポータル</h1>
@@ -82,6 +86,20 @@
   function goAuth(actionName) {
     location.href = '/auth?action=' + actionName;
   }
+
+  function updateClock() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = ('0' + (now.getMonth() + 1)).slice(-2);
+    var day = ('0' + now.getDate()).slice(-2);
+    var hour = ('0' + now.getHours()).slice(-2);
+    var min = ('0' + now.getMinutes()).slice(-2);
+    var sec = ('0' + now.getSeconds()).slice(-2);
+    
+    var msg = year + "年" + month + "月" + day + "日 " + hour + ":" + min + ":" + sec;
+    document.getElementById("clock").innerText = msg;
+  }
+  setInterval(updateClock, 1000);
 </script>
 
 </body>
