@@ -23,7 +23,7 @@
     margin-bottom: 40px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
-
+  
   .button-container {
     display: flex;
     justify-content: center;
@@ -59,8 +59,8 @@
 
   <h1>Y社 勤怠ポータル</h1>
   
-  <div class="message-box">
-    内容を選んでください
+  <div class="message-box {{ 'error-text' if msg else '' }}">
+    {{ msg if msg else '内容を選んでください' }}
   </div>
 
   <div class="button-container">
@@ -72,7 +72,7 @@
 
   <br><br>
 <button onclick="location.href='/history'" style="padding: 10px 20px;">
-    打刻履歴を見る
+    打刻履歴
 </button>
   
   <br><br><br><br>
