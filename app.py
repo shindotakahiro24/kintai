@@ -1,5 +1,6 @@
 import datetime
 import os
+import time
 
 import psycopg2
 from dotenv import load_dotenv
@@ -35,6 +36,8 @@ def auth():
 
 @app.route('/record')
 def record():
+    start_time = time.time()
+
     action = request.args.get('action')
     name = "トランプ"
     
@@ -100,6 +103,11 @@ def record():
     conn.commit()
     cur.close()
     conn.close()
+
+    end_time = time.time()
+    elapsed_time = end_time - start_time
+    print(f"アクション: {action}, 処理時間: {elapsed_time:.4f}秒")
+
     return render_template('complete.html', action=action)
 
 @app.route('/member')
